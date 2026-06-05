@@ -1,0 +1,70 @@
+===================================================
+Lab 05 – GUI Programming  |  answers.txt
+===================================================
+
+Q1: So sanh top-level containers trong Swing va AWT?
+----------------------------------------------------
+AWT: Frame, Dialog, Window
+Swing: JFrame, JDialog, JWindow, JApplet
+Diem khac biet chinh: Trong Swing, cac JComponent khong duoc them truc tiep
+vao JFrame ma phai them vao content pane (getContentPane()).
+Swing dung lightweight components (Java-drawn), AWT dung heavyweight (native OS).
+
+Q2: Ten class AWT -> tuong duong Swing?
+---------------------------------------
+TextField     -> JTextField
+Label         -> JLabel
+Button        -> JButton
+Checkbox      -> JCheckBox
+List          -> JList
+TextArea      -> JTextArea
+Panel         -> JPanel
+Choice        -> JComboBox
+Frame         -> JFrame
+Dialog        -> JDialog
+Scrollbar     -> JScrollBar
+CheckboxGroup -> ButtonGroup
+
+Q3: Tai sao phai dung ObservableList thay vi List binh thuong?
+--------------------------------------------------------------
+TableView trong JavaFX su dung Observer Pattern de tu dong cap nhat giao dien
+khi du lieu thay doi. ObservableList cung cap co che listener/notification;
+khi them hoac xoa phan tu, TableView duoc thong bao va re-render ngay lap tuc.
+List<T> thong thuong khong co co che nay, nen TableView se khong biet khi
+du lieu thay doi va giao dien se khong duoc cap nhat.
+
+Q4: Dieu gi xay ra neu khong catch PlayerException khi goi play()?
+------------------------------------------------------------------
+Neu phuong thuc goi play() khong bat PlayerException (checked exception),
+Java compiler se bao loi "unhandled exception" va code se khong bien dich duoc.
+Do PlayerException la checked exception (extends Exception), Java bat buoc
+phai xu ly no bang try-catch hoac khai bao throws trong chu ky phuong thuc.
+Neu dung RuntimeException thi co the bo qua, nhung voi checked exception buoc
+phai xu ly.
+
+Q5: NumberGrid – ButtonListener: xu ly DEL va C?
+-------------------------------------------------
+DEL: lay chuoi hien tai trong tfDisplay, cat bo ki tu cuoi cung bang substring().
+     Kiem tra do dai > 0 truoc de tranh IndexOutOfBoundsException.
+C:   set text thanh chuoi rong "".
+
+Q6: So sanh cach tao ung dung JavaFX va Swing?
+----------------------------------------------
+Swing:
+  - Ke thua JFrame, them component vao content pane
+  - Event handling qua ActionListener/inner class
+  - Khong can file FXML rieng
+JavaFX:
+  - Ke thua Application, override start(Stage)
+  - Giao dien dinh nghia trong FXML (Scene Builder)
+  - Controller rieng biet, dung @FXML annotation
+  - Stage -> Scene -> SceneGraph (Node)
+  - Manh hon ve CSS styling va animation
+
+Q7: JFXPanel duoc dung de lam gi?
+----------------------------------
+JFXPanel la cau noi giua Swing va JavaFX. No la mot Swing component (extends JComponent)
+co the chua mot JavaFX Scene ben trong. Nho vay co the nhung JavaFX UI vao
+ung dung Swing hien co ma khong can chuyen toan bo sang JavaFX.
+Dung: JFXPanel fxPanel = new JFXPanel(); jframe.add(fxPanel);
+Sau do dung Platform.runLater() de load FXML va tao Scene tren JavaFX thread.
